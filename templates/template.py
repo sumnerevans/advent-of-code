@@ -346,6 +346,14 @@ def rematch(pattern: str, s: str) -> Match:
     return match
 
 
+def car(tup: Tuple[any, any]):
+    return tup[0]
+
+
+def cdr(tup: Tuple[any, any]):
+    return tup[1]
+
+
 def rot(
     x: float, y: float, deg: float, origin: Tuple[float, float] = (0, 0)
 ) -> Tuple[float, float]:

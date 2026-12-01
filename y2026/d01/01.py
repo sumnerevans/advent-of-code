@@ -46,8 +46,11 @@ class bcolors:
 def prod(it: Iterable):
     return ft.reduce(operator.mul, it, 1)
 
+
 def car(tup: Tuple[any, any]):
     return tup[0]
+
+
 def cdr(tup: Tuple[any, any]):
     return tup[1]
 
