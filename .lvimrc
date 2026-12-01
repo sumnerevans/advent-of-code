@@ -1,0 +1,2 @@
+let b:copilot_suggestion_auto_trigger = v:false
+let b:copilot_suggestion_hidden = v:true
