@@ -136,16 +136,6 @@
           ${pythonWithPackages}/bin/${binName} ./$day.py --debug
         '';
 
-        # Write a test file
-        mkTestScript = pkgs.writeShellScriptBin "mktest" ''
-          ${getDayScriptPart "mktest"}
-          if [[ -z "$WAYLAND_DISPLAY" ]]; then
-            ${pkgs.xsel}/bin/xsel --output > inputs/$day.test.txt
-          else
-            ${pkgs.wl-clipboard}/bin/wl-paste -p > inputs/$day.test.txt
-          fi
-        '';
-
         # Run with --notest flag
         runNoTestScript = pkgs.writeShellScriptBin "rntest" ''
           ${getDayScriptPart "rntest"}
@@ -163,12 +153,6 @@
           ${pythonWithPackages}/bin/${binName} ./$day.py --stdin --notest
         '';
 
-        # Run with --stdin and --notest flags, and pull from clipboard.
-        runStdinClipScript = pkgs.writeShellScriptBin "runstdinclip" ''
-          ${getDayScriptPart "runstdin"}
-          ${pkgs.xsel}/bin/xsel --output | ${pythonWithPackages}/bin/${binName} ./$day.py --stdin --notest
-        '';
-
         # Compile and run the C version.
         cRunScript = pkgs.writeShellScriptBin "crun" ''
           ${getDayScriptPart "crun"}
@@ -183,11 +167,6 @@
           gcc -o bin/$day $day.c
           ./bin/$day --test <inputs/$day.txt
         '';
-
-        twitchChatScript = pkgs.writeShellScriptBin "twitchchat" ''
-          TOKEN=$(cat $PROJECT_ROOT/.chat_token) 
-          ttchat --channel sumnerevans --token $TOKEN
-        '';
       in {
         devShells.default = pkgs.mkShell {
           buildInputs = with pkgs; [
@@ -195,9 +174,6 @@
             coreutils
             gnumake
             tokei
-
-            # Streaming
-            twitchChatScript
 
             # C/C++
             clang
@@ -242,10 +218,8 @@
             debugRunNoTestScript
             debugSingleRunScript
             getInputScript
-            mkTestScript
             printStatsScript
             runScript
-            runStdinClipScript
             runStdinScript
             runNoTestScript
             singleRunScript
