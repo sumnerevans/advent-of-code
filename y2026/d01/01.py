@@ -1,21 +1,11 @@
 #! /usr/bin/env python3
 
 import functools as ft
-import heapq
-import itertools as it
-import math
 import operator
-import os
-import re
-import string
 import sys
 import time
-from collections import Counter, defaultdict
-from copy import deepcopy
-from enum import Enum, IntEnum
-from fractions import Fraction
-from typing import (Callable, Dict, Generator, Iterable, Iterator, List, Match, Optional, Set,
-                    Tuple, TypeVar, Union)
+from collections import Counter
+from typing import Iterable, List, Tuple
 
 TEST = True
 DEBUG = False
@@ -142,7 +132,7 @@ if TEST:
         print(f"{bcolors.FAIL}No test configured!{bcolors.ENDC}")
     else:
         test_ans_part2 = part2(test_lines, test=True)
-        expected =193050
+        expected = 193050
         if expected is None:
             print(f"{bcolors.FAIL}No test configured!{bcolors.ENDC}")
         elif test_ans_part2 == expected:

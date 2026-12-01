@@ -1,33 +1,17 @@
 #! /usr/bin/env python3
 
 import functools as ft
-import itertools as it
 import heapq
+import itertools as it
 import math
 import operator
-import os
 import re
-import string
 import sys
 import time
-from copy import deepcopy
-from collections import defaultdict
-from enum import Enum, IntEnum
+from collections.abc import Callable, Generator, Iterable, Iterator
+from enum import Enum
 from fractions import Fraction
-from typing import (
-    Callable,
-    Dict,
-    Generator,
-    Iterable,
-    List,
-    Match,
-    Optional,
-    Set,
-    Tuple,
-    TypeVar,
-    Iterator,
-    Union,
-)
+from typing import Any, TypeVar
 
 TEST = True
 DEBUG = False
@@ -123,10 +107,10 @@ def allints(s: str) -> Iterator[int]:
     """
     Returns a list of all of the integers in the string.
     """
-    return map(lambda m: int(m.group(0)), re.finditer(r"-?\d+", s))
+    return (int(m.group(0)) for m in re.finditer(r"-?\d+", s))
 
 
-def bitstrtoint(s: Union[str, List[Union[int, str, bool]]]) -> int:
+def bitstrtoint(s: str | list[int | str | bool]) -> int:
     if isinstance(s, list):
         if isinstance(s[0], bool):
             s = list(map(int, s))
@@ -137,7 +121,7 @@ def bitstrtoint(s: Union[str, List[Union[int, str, bool]]]) -> int:
 
 def chunks(iterable, n):
     if n < 1:
-        raise Exception('not allowed')
+        raise Exception("not allowed")
     itertype = type(iterable) if type(iterable) in (list, set, tuple) else list
 
     container = []
@@ -152,7 +136,9 @@ def chunks(iterable, n):
 
 
 def dijkstra(
-    next_states: Callable[[K], Iterable[Tuple[int, K]]], start: K, end_state: Callable[[K], bool],
+    next_states: Callable[[K], Iterable[tuple[int, K]]],
+    start: K,
+    end_state: Callable[[K], bool],
 ) -> int:
     """
     A simple implementation of Dijkstra's shortest path algorithm for finding the
@@ -184,16 +170,16 @@ def dijkstra(
     assert False, "No path found to any end state"
 
 
-def dijkstra_g(G: Dict[K, Iterable[Tuple[int, K]]], start: K, end: K) -> int:
+def dijkstra_g(G: dict[K, Iterable[tuple[int, K]]], start: K, end: K) -> int:
     return dijkstra(lambda x: G[x], start, lambda x: x == end)
 
 
 def grid_adjs(
-    coord: Tuple[int, ...],
-    bounds: Tuple[Tuple[int, int], ...] = None,
+    coord: tuple[int, ...],
+    bounds: tuple[tuple[int, int], ...] | None = None,
     adjs_type: AdjacenciesType = AdjacenciesType.COMPASS,
     bounds_type: BoundsType = BoundsType.RANGE,
-) -> Iterable[Tuple[int, ...]]:
+) -> Iterable[tuple[int, ...]]:
     """
     Compute the compass adjacencies for a given :math:`n`-dimensional point. Bounds can
     be specified, and only adjacent coordinates within those bounds will be returned.
@@ -212,11 +198,10 @@ def grid_adjs(
             # This is the coord itself, skip.
             continue
 
-        if adjs_type == AdjacenciesType.COMPASS:
-            if sum(map(abs, delta)) > 1:
-                # For compass adjacencies, we only care when there's only one dimension
-                # different than the coordinate.
-                continue
+        if adjs_type == AdjacenciesType.COMPASS and sum(map(abs, delta)) > 1:
+            # For compass adjacencies, we only care when there's only one dimension
+            # different than the coordinate.
+            continue
 
         if bounds is not None:
             in_bounds = True
@@ -235,7 +220,7 @@ def grid_adjs(
         yield tuple(c + d for c, d in zip(coord, delta))
 
 
-def infer_one_to_one_from_possibles(possibles: Dict[K, Set[V]]) -> Dict[K, V]:
+def infer_one_to_one_from_possibles(possibles: dict[K, set[V]]) -> dict[K, V]:
     """
     This goes through a dictionary of key to potential values and computes the true
     value using simple inference where if a key can only be a single value, then it must
@@ -270,8 +255,8 @@ def infer_one_to_one_from_possibles(possibles: Dict[K, Set[V]]) -> Dict[K, V]:
 
 
 def int_points_between(
-    start: Tuple[int, int], end: Tuple[int, int]
-) -> Generator[Tuple[int, int], None, None]:
+    start: tuple[int, int], end: tuple[int, int]
+) -> Generator[tuple[int, int], None, None]:
     """
     Return a generator of all of the integer points between two given points. Note that
     you are *not* guaranteed that the points will be given from `start` to `end`, but
@@ -296,11 +281,11 @@ def int_points_between(
             yield (x1 + (i * slope.denominator), y1 + (i * slope.numerator))
 
 
-def invert_dict(d: Dict[K, V]) -> Dict[V, K]:
+def invert_dict(d: dict[K, V]) -> dict[V, K]:
     return {v: k for k, v in d.items()}
 
 
-def invert_graph(graph: Dict[K, Iterable[V]]) -> Dict[V, Set[K]]:
+def invert_graph(graph: dict[K, Iterable[V]]) -> dict[V, set[K]]:
     new_graph = {}
     for k, vals in graph.items():
         for v in vals:
@@ -310,7 +295,7 @@ def invert_graph(graph: Dict[K, Iterable[V]]) -> Dict[V, Set[K]]:
     return new_graph
 
 
-def irot(x: int, y: int, deg: int, origin: Tuple[int, int] = (0, 0)) -> Tuple[int, int]:
+def irot(x: int, y: int, deg: int, origin: tuple[int, int] = (0, 0)) -> tuple[int, int]:
     """
     Rotate an integer point ``(x, y)`` by ``deg`` around the ``origin``. Only works when
     ``deg % 90 == 0``.
@@ -327,7 +312,7 @@ def manhattan(x1: int, y1: int, x2: int = 0, y2: int = 0) -> int:
     return abs(x2 - x1) + abs(y2 - y1)
 
 
-def maplist(fn: Callable[[K], V], l: Iterable[K]) -> List[V]:
+def maplist(fn: Callable[[K], V], l: Iterable[K]) -> list[V]:
     return list(map(fn, l))
 
 
@@ -340,23 +325,23 @@ def prod(it: Iterable):
     return ft.reduce(operator.mul, it, 1)
 
 
-def rematch(pattern: str, s: str) -> Match:
+def rematch(pattern: str, s: str) -> re.Match:
     match = re.fullmatch(pattern, s)
     assert match is not None
     return match
 
 
-def car(tup: Tuple[any, any]):
+def car(tup: tuple[Any, Any]):
     return tup[0]
 
 
-def cdr(tup: Tuple[any, any]):
+def cdr(tup: tuple[Any, Any]):
     return tup[1]
 
 
 def rot(
-    x: float, y: float, deg: float, origin: Tuple[float, float] = (0, 0)
-) -> Tuple[float, float]:
+    x: float, y: float, deg: float, origin: tuple[float, float] = (0, 0)
+) -> tuple[float, float]:
     """
     Rotate a point by `deg` around the `origin`. This does floating-point math, so
     you may encounter precision errors.
@@ -367,7 +352,7 @@ def rot(
     return (x2 + origin[0], y2 + origin[1])
 
 
-def seqminmax(sequence: Iterable[int]) -> Tuple[int, int]:
+def seqminmax(sequence: Iterable[int]) -> tuple[int, int]:
     """
     Returns a tuple containing the minimum and maximum element of the ``sequence``.
     """
@@ -378,19 +363,19 @@ def seqminmax(sequence: Iterable[int]) -> Tuple[int, int]:
     return int(min_), int(max_)
 
 
-def sizezip(*iterables: Union[List, Set]) -> Iterable[Tuple]:
+def sizezip(*iterables: list | set) -> Iterable[tuple]:
     """
     Same as the :class:`zip` function, but verifies that the lengths of the
     :class:`list`s or :class:`set`s are the same.
     """
-    assert len(set(len(x) for x in iterables)) == 1
+    assert len({len(x) for x in iterables}) == 1
     yield from zip(*iterables)
 
 
 def window(
-    iterable: Union[List[K], str],
+    iterable: list[K] | str,
     n: int,
-) -> Iterable[Tuple[Union[K, str], ...]]:
+) -> Iterable[tuple[K | str, ...]]:
     """
     Return a sliding window of size ``n`` of the given iterable.
     """
@@ -402,15 +387,15 @@ print(f"\n{'=' * 30}\n")
 
 # Read the input
 if STDIN:
-    input_lines: List[str] = [l.strip() for l in sys.stdin.readlines()]
+    input_lines: list[str] = [l.strip() for l in sys.stdin.readlines()]
 else:
     with open(INFILENAME) as f:
-        input_lines: List[str] = [l.strip() for l in f.readlines()]
+        input_lines: list[str] = [l.strip() for l in f]
 
 # Try and read in the test file.
 try:
     with open(TESTFILENAME) as f:
-        test_lines: List[str] = [l.strip() for l in f.readlines()]
+        test_lines: list[str] = [l.strip() for l in f]
 except Exception:
     test_lines = []
 
@@ -424,7 +409,7 @@ except Exception:
 print("Part 1:")
 
 
-def part1(lines: List[str], test: bool = False) -> int:
+def part1(lines: list[str], test: bool = False) -> int:
     ans = 0
 
     # seq = [int(x) for x in lines]
@@ -446,7 +431,7 @@ if TEST:
         print(f"{bcolors.FAIL}No test configured!{bcolors.ENDC}")
     else:
         test_ans_part1 = part1(test_lines, test=True)
-        expected = None # (<>)
+        expected = None  # (<>)
         if expected is None:
             print(f"{bcolors.FAIL}No test configured!{bcolors.ENDC}")
         elif test_ans_part1 == expected:
@@ -483,7 +468,7 @@ if expected is not None:
 print("\nPart 2:")
 
 
-def part2(lines: List[str], test: bool = False) -> int:
+def part2(lines: list[str], test: bool = False) -> int:
     ans = 0
 
     "(<>)"
