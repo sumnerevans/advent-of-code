@@ -5,7 +5,7 @@ import operator
 import sys
 import time
 from collections import Counter
-from typing import Iterable, List, Tuple
+from typing import Any, Iterable, List, Tuple
 
 TEST = True
 DEBUG = False
@@ -37,11 +37,11 @@ def prod(it: Iterable):
     return ft.reduce(operator.mul, it, 1)
 
 
-def car(tup: Tuple[any, any]):
+def car(tup: tuple[Any, Any]):
     return tup[0]
 
 
-def cdr(tup: Tuple[any, any]):
+def cdr(tup: tuple[Any, Any]):
     return tup[1]
 
 
