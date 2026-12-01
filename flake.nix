@@ -57,6 +57,10 @@
             | sed "s/%DAYNUM%/$day/g" \
             | sed "s/%YEARNUM%/$year/g" \
             > $PROJECT_ROOT/$yearDirname/d$day/''${day}_test.go
+          cat $PROJECT_ROOT/templates/template.py \
+            | sed "s/%DAYNUM%/$day/g" \
+            | sed "s/%YEARNUM%/$year/g" \
+            > $PROJECT_ROOT/$yearDirname/d$day/''${day}.py
 
           cd $PROJECT_ROOT/$yearDirname/d$day
         '';
