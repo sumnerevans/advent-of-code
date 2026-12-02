@@ -17,7 +17,8 @@ TEST = True
 DEBUG = False
 STDIN = False
 INFILENAME = "%DAYNUM%.txt"
-TESTFILENAME = "%DAYNUM%.test.01.txt"
+TEST1FILENAME = "%DAYNUM%.test.01.txt"
+TEST2FILENAME = "%DAYNUM%.test.02.txt"
 for arg in sys.argv:
     if arg == "--notest":
         TEST = False
@@ -392,12 +393,18 @@ else:
     with open(INFILENAME) as f:
         input_lines: list[str] = [l.strip() for l in f]
 
-# Try and read in the test file.
+# Try and read in the test files.
 try:
-    with open(TESTFILENAME) as f:
-        test_lines: list[str] = [l.strip() for l in f]
+    with open(TEST1FILENAME) as f:
+        test1_lines: list[str] = [l.strip() for l in f]
 except Exception:
-    test_lines = []
+    test1_lines = []
+
+try:
+    with open(TEST2FILENAME) as f:
+        test2_lines: list[str] = [l.strip() for l in f]
+except Exception:
+    test2_lines = []
 
 
 # Shared
@@ -427,10 +434,10 @@ def part1(lines: list[str], test: bool = False) -> int:
 # Run test on part 1
 if TEST:
     print("Running test... ", end="")
-    if not test_lines:
+    if not test1_lines:
         print(f"{bcolors.FAIL}No test configured!{bcolors.ENDC}")
     else:
-        test_ans_part1 = part1(test_lines, test=True)
+        test_ans_part1 = part1(test1_lines, test=True)
         expected = None  # (<>)
         if expected is None:
             print(f"{bcolors.FAIL}No test configured!{bcolors.ENDC}")
@@ -479,10 +486,10 @@ def part2(lines: list[str], test: bool = False) -> int:
 # Run test on part 2
 if TEST:
     print("Running test... ", end="")
-    if not test_lines:
+    if not test2_lines:
         print(f"{bcolors.FAIL}No test configured!{bcolors.ENDC}")
     else:
-        test_ans_part2 = part2(test_lines, test=True)
+        test_ans_part2 = part2(test2_lines, test=True)
         expected = None  # (<>)
         if expected is None:
             print(f"{bcolors.FAIL}No test configured!{bcolors.ENDC}")
