@@ -1,30 +1,25 @@
 [![Advent of Code](./advent-of-code.jpg)](https://adventofcode.com)
 
 [![MIT License](https://img.shields.io/github/license/sumnerevans/advent-of-code)](https://github.com/sumnerevans/advent-of-code/blob/master/LICENSE)
-[![LiberaPay Donation Status](https://img.shields.io/liberapay/receives/sumner.svg?logo=liberapay)](https://liberapay.com/sumner/donate)
+[![Sponsor Badge](https://img.shields.io/github/sponsors/nevarro-space?logo=github)](https://github.com/sponsors/nevarro-space)
 
 These are my solutions to Advent of Code problems. If you want to join my
 leaderboard, the code is `540750-9589f56d`.
 
-When I solve for speed on the night when the problem opens. Currently (2022),
-I'm solving using Go. In previous years, I solved using Python. I've gone back
-and solved a few problems in other languages as well.
+I often stream my solves. Find my VODs and future streams on
+[my YouTube channel](https://youtube.com/@sumnerevans).
 
-**Starting in 2020, I am streaming my solve sessions [on
-Twitch](https://www.twitch.tv/sumnerevans).** Go over there and follow to be
-notified when I stream!
-
-I then upload the VODs to [my YouTube
-channel](https://youtube.com/@sumnerevans).
-
-- [2020 Playlist](https://youtube.com/playlist?list=PLpnr_TeIrBtB56VmuG8PIn5TU3wxkDtHE)
-- [2021 Playlist](https://youtube.com/playlist?list=PLpnr_TeIrBtAXS6uWQijhF-2JjsArzFz7)
+- [2026 Playlist](https://youtube.com/playlist?list=PLL1oLCtBgAGc&si=HAWP2oak1PAXT2Kh)
+- [2023 Playlist](https://youtube.com/playlist?list=PLpnr_TeIrBtAJZ7QQdju-1Qx4SLuGZ1ng)
 - [2022 Playlist](https://youtube.com/playlist?list=PLpnr_TeIrBtDsExAIisrtLd3qokURP-mG)
+- [2021 Playlist](https://youtube.com/playlist?list=PLpnr_TeIrBtAXS6uWQijhF-2JjsArzFz7)
+- [2020 Playlist](https://youtube.com/playlist?list=PLpnr_TeIrBtB56VmuG8PIn5TU3wxkDtHE)
 
 ## A few random links
 
 **Other solutions that I take a look at:**
 
+- [Renn Gilbert](https://github.com/Kylo33/aoc-2026/)
 - [Adam Sandstedt](https://github.com/AdamSandstedt/AdventOfCode)
 - [Colin Siles](https://github.com/sColin16/AoC)
 - [Jack Garner](https://gitlab.com/jhgarner/advent2021)
@@ -45,15 +40,46 @@ channel](https://youtube.com/@sumnerevans).
 
 - [Why you probably won't get better at pool](https://jenniferbarretta.wordpress.com/2016/02/16/why-you-probably-wont-get-better-at-pool/)
 
-## Workflow
-
-This project uses [direnv](https://direnv.net/) and the Nix package manager to
-manage the environment. The `shell.nix` file defines the Nix shell environment
-and includes all of the necessary development dependencies. It also adds a bunch
-of helper scripts to help with things such as running tests and getting the
-input using `curl`.
-
 ## Results
+
+### 2026
+
+```
+Day   -Part 1-   -Part 2-
+  3   00:15:42   00:30:16
+  2   00:05:56   00:12:23
+  1   00:04:06   00:04:48
+```
+
+### 2025
+
+```
+Day   -Part 1-   -Part 2-
+ 11   00:09:47   00:13:15
+ 10   00:13:31   02:27:14
+  9   00:03:46       >24h
+  8   00:53:30   00:57:25
+  7   00:04:51   00:11:00
+  6   18:34:27   18:59:00
+  5   00:05:48   00:24:15
+  4   00:09:19   00:17:30
+  3   00:05:51   00:47:18
+  2   00:16:56   00:25:49
+  1   21:35:39   22:12:17
+```
+
+### 2024
+
+```
+      --------Part 1---------   --------Part 2--------
+Day       Time    Rank  Score       Time   Rank  Score
+  6   15:17:38   55687      0          -      -      -
+  5   14:17:10   57962      0   14:25:35  47708      0
+  4   13:09:43   60370      0   13:16:57  52797      0
+  3       >24h  110127      0       >24h  98919      0
+  2   11:35:44   74931      0   11:44:28  53682      0
+  1   00:56:19    9936      0   01:01:15   9365      0
+```
 
 ### 2023 (10\*)
 
