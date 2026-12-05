@@ -1,6 +1,5 @@
 #! /usr/bin/env python3
 
-import itertools as it
 import re
 import sys
 import time
@@ -64,14 +63,9 @@ except Exception:
 ########################################################################################
 
 
-# Part 1
-########################################################################################
-print("Part 1:")
-
-
-def part1(lines: list[str], test: bool = False) -> int:
+def parse_ops(ops_str: str) -> list[str]:
     ops = []
-    for op in lines[0].split():
+    for op in ops_str.split():
         if m := rematch(r"\[(\d)\]", op):
             ops.append(f"int(str(x)+'{m[1]}')")
         elif m := rematch(r"\[\*(\d)\]", op):
@@ -86,19 +80,29 @@ def part1(lines: list[str], test: bool = False) -> int:
             ops.append('int("0"+str(x)[:-1])')
         else:
             assert False, "very bad"
+    return ops
 
+
+# Part 1
+########################################################################################
+print("Part 1:")
+
+
+def part1(lines: list[str], test: bool = False) -> int:
+    ops = parse_ops(lines[0])
     found = {0}
-    for op1 in ops:
-        val = eval(op1.replace("x", "0"))
-        found.add(val)
-    for i, (op1, op2) in enumerate(it.product(ops, ops)):
-        fn = op2.replace("x", op1.replace("x", "0"))
-        val = eval(fn)
-        found.add(val)
-    for i, (op1, op2, op3) in enumerate(it.product(ops, ops, ops)):
-        fn = op3.replace("x", op2.replace("x", op1.replace("x", "0")))
-        val = eval(fn)
-        found.add(val)
+    frontier = {(0, 0)}
+    while frontier:
+        val, depth = frontier.pop()
+        for op in ops:
+            res = eval(op.replace("x", str(val)))
+            if len(str(res)) > 4:
+                continue
+
+            if res not in found:
+                found.add(res)
+                if depth < 2:
+                    frontier.add((res, depth + 1))
 
     return sum(found)
 
@@ -148,34 +152,18 @@ print("\nPart 2:")
 
 
 def part2(lines: list[str], test: bool = False) -> int:
-    ops = []
-    for op in lines[0].split():
-        if m := rematch(r"\[(\d)\]", op):
-            ops.append(f"int(str(x)+'{m[1]}')")
-        elif m := rematch(r"\[\*(\d)\]", op):
-            ops.append("(x)*" + m[1])
-        elif m := rematch(r"\[/(\d)\]", op):
-            ops.append("(x)//" + m[1])
-        elif m := rematch(r"\[(\d)->(\d)\]", op):
-            ops.append(f"""int(str(x).replace("{m[1]}", "{m[2]}"))""")
-        elif op == "[oct]":
-            ops.append("int(oct(x)[2:])")
-        elif op == "[bksp]":
-            ops.append('int("0"+str(x)[:-1])')
-        else:
-            assert False, "very bad"
+    ops = parse_ops(lines[0])
 
     found = {0}
     frontier = {0}
     while frontier:
         val = str(frontier.pop())
         for op in ops:
-            s = op.replace("x", val)
-            res = eval(s)
+            res = eval(op.replace("x", val))
             if len(str(res)) > 4:
                 continue
 
-            if int(res) not in found:
+            if res not in found:
                 found.add(res)
                 frontier.add(res)
 
