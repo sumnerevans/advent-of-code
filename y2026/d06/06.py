@@ -604,22 +604,92 @@ def part2(lines: list[str], test: bool = False) -> str:
         for end in ends:
             G[end].add(start)
 
-    corners = {k for k, v in G.items() if len(v) == 2}
+    cardinalities = Counter()
+    for v in G.values():
+        cardinalities[len(v)] += 1
+    print(cardinalities)
+
+    sidelen = (cardinalities[3] + cardinalities[2]) // 4
+    print("sidelen", sidelen)
+
+    def mkgrid(row, column, v, existing=None):
+        return tuple(
+            tuple(
+                (
+                    v
+                    if r == row and c == column
+                    else (existing[r][c] if existing else None)
+                )
+                for c in range(sidelen)
+            )
+            for r in range(sidelen)
+        )
+
+    corners = [k for k, v in G.items() if len(v) == 2]
     for c in corners:
         print(c)
-        D = all_dist_from(G, c)
-        print(D[1], D[2], D[3])
-        print(tuple(D[k] for k in corners))
+        # D = all_dist_from(G, c)
+        # print(D[1], D[2], D[3])
+        # print(tuple(D[k] for k in corners))
 
+    options = []
+
+    frontier = {(mkgrid(0, 0, corners[0]), (0, 0), corners[0])}
+
+    while frontier:
+        grid, last_placed, last_val = frontier.pop()
+        for adj_v in G[last_val]:
+            for adj_coord in grid_adjs(last_placed, ((0, sidelen), (0, sidelen))):
+                if grid[adj_coord[0]][adj_coord[1]] != None:
+                    continue
+                n = mkgrid(adj_coord[0], adj_coord[1], adj_v, grid)
+                frontier.add((n, adj_coord, adj_v))
+                print(adj_v, adj_coord)
+                print(n)
+
+    # for adj in G[corners[0]]:
+    #     print(mkgrid(0, 1, adj, start))
+
+    qfuy
+
+    frontier = {corners[0]}
+    visited = set()
+    B = {}
+    while len(frontier) > 0:
+        cur = frontier.pop()
+        if cur in visited:
+            continue
+        for adj in G[cur]:
+            if adj not in visited:
+                visited.add(cur)
+                B[adj] = cur
+                frontier.add(adj)
+    print("B", B)
+    # backtrack 1 -> 0
+    b1 = []
+    cur = B[corners[1]]
+    while cur != corners[0]:
+        b1.append(cur)
+        cur = B[cur]
+    b1.reverse()
+    print(len(b1), b1)
+    # backtrack 2 -> 0
+    b2 = []
+    cur = B[corners[2]]
+    while cur != corners[0]:
+        b2.append(cur)
+        cur = B[cur]
+    b2.reverse()
+    print(len(b2), b2)
+    # backtrack 3 -> 0
+    b3 = []
+    cur = B[corners[3]]
+    while cur != corners[0]:
+        b3.append(cur)
+        cur = B[cur]
+    b3.reverse()
+    print(len(b3), b3)
     ohea
-
-    # cardinalities = Counter()
-    # for v in G.values():
-    #     cardinalities[len(v)] += 1
-    # print(cardinalities)
-    #
-    # sidelen = (cardinalities[3] + cardinalities[2]) // 4
-    # print('sidelen', sidelen)
 
     # dists_from_1 = all_dist_from(G, 1)
     # distance_from_o = dists_from_1[to]
